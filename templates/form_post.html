@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h2>{{ action }} Post</h2>
+    </div>
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label for="title" class="form-label">Título</label>
+                <input type="text" class="form-control" name="title" id="title" value="{{ post.title if post }}" required>
+            </div>
+            <div class="mb-3">
+                <label for="content" class="form-label">Contenido</label>
+                <textarea class="form-control" name="content" id="content" rows="10" required>{{ post.content if post }}</textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
